@@ -37,7 +37,7 @@ const slides = [
       title: "Where We Are",
       points: [
         "Stage: Early-stage startup",
-        "Users: ~200 Active Users",
+        "Users: ~200 Companies",
         "Goal: Revenue Enablement",
         "State: Not yet profitable"
       ]
@@ -364,35 +364,38 @@ const Presentation = () => {
 
       {/* Main Stage - 16:9 Aspect Ratio */}
       <div className="relative w-full max-w-7xl">
-        <AnimatePresence initial={false} custom={direction} mode="wait">
-          <motion.div
-            key={current}
-            custom={direction}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            className="w-full bg-white rounded-[2rem] shadow-2xl overflow-hidden"
-            style={{ aspectRatio: '16/9' }}
-          >
-            <div className="h-full flex flex-col">
-              {/* Header */}
-              <div className="relative flex items-center px-10 py-4 bg-gradient-to-r from-slate-50 to-gray-50 border-b border-gray-200">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-3.5 h-3.5 rounded-full bg-red-400" />
-                  <div className="w-3.5 h-3.5 rounded-full bg-amber-400" />
-                  <div className="w-3.5 h-3.5 rounded-full bg-green-400" />
-                </div>
-                <div className="absolute left-1/2 -translate-x-1/2 font-bold text-sm tracking-[0.2em] uppercase bg-clip-text text-transparent" style={{ backgroundImage: 'radial-gradient(57.99% 100% at 50% 0%, rgb(211, 44, 0) 0%, rgb(255, 82, 26) 100%)' }}>
-                  Idaratech Strategy
-                </div>
-                <div className="ml-auto">
-                  <ProgressDots current={current} total={slides.length} />
-                </div>
+        <div
+          className="w-full bg-white rounded-[2rem] shadow-2xl overflow-hidden"
+          style={{ aspectRatio: '16/9' }}
+        >
+          <div className="h-full flex flex-col">
+            {/* Header - Fixed */}
+            <div className="relative flex items-center px-10 py-4 bg-gradient-to-r from-slate-50 to-gray-50 border-b border-gray-200">
+              <div className="flex items-center gap-2.5">
+                <div className="w-3.5 h-3.5 rounded-full bg-red-400" />
+                <div className="w-3.5 h-3.5 rounded-full bg-amber-400" />
+                <div className="w-3.5 h-3.5 rounded-full bg-green-400" />
               </div>
+              <div className="absolute left-1/2 -translate-x-1/2 font-bold text-sm tracking-[0.2em] uppercase bg-clip-text text-transparent" style={{ backgroundImage: 'radial-gradient(57.99% 100% at 50% 0%, rgb(211, 44, 0) 0%, rgb(255, 82, 26) 100%)' }}>
+                Idaratech Strategy
+              </div>
+              <div className="ml-auto">
+                <ProgressDots current={current} total={slides.length} />
+              </div>
+            </div>
 
-              {/* Content Area */}
-              <div className="flex-1 px-20 py-14 flex flex-col justify-center overflow-hidden">
+            {/* Content Area - Animated */}
+            <div className="flex-1 px-20 py-14 flex flex-col justify-center overflow-hidden relative">
+              <AnimatePresence initial={false} custom={direction} mode="wait">
+                <motion.div
+                  key={current}
+                  custom={direction}
+                  variants={variants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  className="h-full flex flex-col justify-center"
+                >
 
                 {/* HERO */}
                 {slide.layout === 'hero' && (
@@ -693,33 +696,34 @@ const Presentation = () => {
                   </div>
                 )}
 
-              </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-              {/* Footer */}
-              <div className="flex items-center justify-between px-10 py-4 bg-gradient-to-r from-gray-50 to-slate-50 border-t border-gray-200">
-                <span className="text-gray-400 font-mono text-base">
-                  {current + 1} / {slides.length}
-                </span>
-                <div className="flex items-center gap-4">
-                  <button
-                    onClick={prevSlide}
-                    disabled={current === 0}
-                    className="p-3.5 hover:bg-gray-200 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                  >
-                    <ChevronLeft size={26} className="text-gray-600" />
-                  </button>
-                  <button
-                    onClick={nextSlide}
-                    disabled={current === slides.length - 1}
-                    className="p-3.5 text-white rounded-xl transition-all shadow-lg shadow-orange-400/50 disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90" style={{ background: 'linear-gradient(135deg, rgb(211, 44, 0) 0%, rgb(255, 82, 26) 100%)' }}
-                  >
-                    <ChevronRight size={26} />
-                  </button>
-                </div>
+            {/* Footer - Fixed */}
+            <div className="flex items-center justify-between px-10 py-4 bg-gradient-to-r from-gray-50 to-slate-50 border-t border-gray-200">
+              <span className="text-gray-400 font-mono text-base">
+                {current + 1} / {slides.length}
+              </span>
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={prevSlide}
+                  disabled={current === 0}
+                  className="p-3.5 hover:bg-gray-200 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                >
+                  <ChevronLeft size={26} className="text-gray-600" />
+                </button>
+                <button
+                  onClick={nextSlide}
+                  disabled={current === slides.length - 1}
+                  className="p-3.5 text-white rounded-xl transition-all shadow-lg shadow-orange-400/50 disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-90" style={{ background: 'linear-gradient(135deg, rgb(211, 44, 0) 0%, rgb(255, 82, 26) 100%)' }}
+                >
+                  <ChevronRight size={26} />
+                </button>
               </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </div>
       </div>
     </div>
   );

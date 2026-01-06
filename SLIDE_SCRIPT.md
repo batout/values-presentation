@@ -31,7 +31,7 @@ Let's break down exactly what that means..."
 "Here's our reality — let's be brutally honest about where we stand:
 
 - We're an **early-stage startup**
-- About **200 active users** — that's it. Not 200,000. Two hundred.
+- About **200 companies** — that's it. Not 200,000. Two hundred.
 - Our goal? **Revenue enablement**. We need to make money.
 - And let's be real — we're **not yet profitable**.
 
